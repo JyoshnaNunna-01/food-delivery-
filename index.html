@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Food - Food Delivery App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">🍕</span>
+                Fresh Food
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li class="nav-item"><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
+                <li class="nav-item"><a href="#cart" class="nav-link" data-section="cart">Cart</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <button class="cart-icon-btn" data-section="cart">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <!-- Hero Banner -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Delicious Food Delivered to Your Doorstep</h1>
+                <p class="hero-description">Order your favorite meals from Fresh Food and enjoy fast, reliable delivery to your home</p>
+                <button class="hero-btn" onclick="scrollToMenu()">Order Now</button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Delicious food" class="hero-img">
+            </div>
+        </div>
+
+        <!-- Featured Categories -->
+        <div class="featured-categories">
+            <h2>Our Popular Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('Pizza')">
+                    <div class="category-icon">🍕</div>
+                    <h3>Pizza</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Burgers')">
+                    <div class="category-icon">🍔</div>
+                    <h3>Burgers</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Biryani')">
+                    <div class="category-icon">🍛</div>
+                    <h3>Biryani</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Pasta')">
+                    <div class="category-icon">🍝</div>
+                    <h3>Pasta</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Desserts')">
+                    <div class="category-icon">🍰</div>
+                    <h3>Desserts</h3>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Drinks')">
+                    <div class="category-icon">🥤</div>
+                    <h3>Drinks</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section menu-section">
+        <div class="menu-container">
+            <h2>Our Menu</h2>
+            
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search food items..."
+                    oninput="handleSearch()"
+                >
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByCategory('All')">All</button>
+                <button class="filter-btn" onclick="filterByCategory('Pizza')">Pizza</button>
+                <button class="filter-btn" onclick="filterByCategory('Burgers')">Burgers</button>
+                <button class="filter-btn" onclick="filterByCategory('Biryani')">Biryani</button>
+                <button class="filter-btn" onclick="filterByCategory('Pasta')">Pasta</button>
+                <button class="filter-btn" onclick="filterByCategory('Desserts')">Desserts</button>
+                <button class="filter-btn" onclick="filterByCategory('Drinks')">Drinks</button>
+            </div>
+
+            <!-- Food Items Grid -->
+            <div class="food-grid" id="foodGrid">
+                <!-- Food cards will be dynamically inserted here by JavaScript -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>No food items found. Try a different search or filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" class="section cart-section">
+        <div class="cart-container">
+            <h2>Your Cart</h2>
+            
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty Cart Message -->
+            <div id="emptyCartMessage" class="empty-cart" style="display: none;">
+                <p>Your cart is empty</p>
+                <p>Add delicious food items to get started!</p>
+            </div>
+
+            <!-- Cart Summary -->
+            <div id="cartSummary" class="cart-summary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span id="deliveryFee">₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="totalPrice">₹0</span>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <input type="tel" id="phoneNumber" name="phoneNumber" pattern="[0-9]{10}" placeholder="10-digit number" required>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address *</label>
+                    <textarea id="deliveryAddress" name="deliveryAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method *</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="upi">UPI</option>
+                        <option value="wallet">Digital Wallet</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed Successfully!</h2>
+            <p id="successMessage"></p>
+            <p class="order-details">Your delicious food will arrive soon.</p>
+            <button class="success-btn" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
